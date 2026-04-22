@@ -15,8 +15,8 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// ✅ HONOR OF KINGS HEROES (ONLY NAMES CHANGED)
-const characters = [
+// HONOR OF KINGS HEROES 
+let characters = [
   { id: 1, name: "Li Bai", role: "Marksman", difficulty: "Easy" },
   { id: 2, name: "Zhao Yun", role: "Fighter", difficulty: "Medium" },
   { id: 3, name: "Arthur", role: "Tank", difficulty: "Easy" },
@@ -90,6 +90,7 @@ app.get('/characters/role/:role', (req, res) => {
 // SEARCH
 app.get('/search', (req, res) => {
   const name = (req.query.name || "").toLowerCase();
+
   res.json(
     characters.filter(c =>
       c.name.toLowerCase().includes(name)
